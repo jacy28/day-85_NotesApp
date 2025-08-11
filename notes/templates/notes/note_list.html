@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Your Notes</h1>
+    <a href="{% url 'note-create' %}" class="btn btn-success">Create New Note</a>
+  </div>
+
+  {% if user.is_superuser %}
+    <div class="alert alert-info">
+      <strong>Admin:</strong> Viewing all notes.
+    </div>
+  {% endif %}
+
+  {% if object_list %}
+  <div class="list-group">
+    {% for note in object_list %}
+      <a href="{% url 'note-detail' note.pk %}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+        {{ note.title }}
+        {% if note.owner != user %}
+          <span class="badge bg-secondary">Owner: {{ note.owner.username }}</span>
+        {% endif %}
+      </a>
+    {% endfor %}
+  </div>
+  {% else %}
+    <p class="text-muted">No notes found.</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>{{ object.title }}</h1>
+  <p class="lead">{{ object.content|linebreaks }}</p>
+  <p><small class="text-muted">Owner: {{ object.owner.username }}</small></p>
+
+  {% if user == object.owner or user.is_superuser %}
+    <a href="{% url 'note-update' object.pk %}" class="btn btn-primary me-2">Edit</a>
+    <a href="{% url 'note-delete' object.pk %}" class="btn btn-danger">Delete</a>
+  {% endif %}
+  
+  <hr>
+  <a href="{% url 'note-list' %}" class="btn btn-secondary">Back to Notes</a>
+{% endblock %}
